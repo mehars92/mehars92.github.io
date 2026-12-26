@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mehar Ali Shah — software engineering student at COMSATS University Islamabad, Abbottabad Campus. Portfolio featuring multi-agent flight search design, data science applied to roadside dust visibility, game development, Flutter UI projects and programming coursework.">
+  <meta name="theme-color" content="#111b24">
+  <title>Mehar Ali Shah | Software Engineering</title>
+  <style>
+    :root {
+      color-scheme:dark;
+      --bg:#111b24;
+      --panel:#16222e;
+      --raised:#1b2a37;
+      --ink:#f1f5f7;
+      --muted:#bdc9d3;
+      --accent:#ffb870;
+      --accent-dark:#4a2c12;
+      --line:#344451;
+      --light:#e6eee9;
+      --monofont: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    button,a{ -webkit-tap-highlight-color:transparent}
+    a:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:3px}
+    .skip{position:absolute;top:-80px;left:20px;z-index:10;background:var(--accent);color:#121b23;padding:12px 18px;font-weight:700}
+    .skip:focus{top:12px}
+    .shell{width:min(1160px,calc(100% - 64px));margin:0 auto}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+    .identity{display:flex;align-items:center;gap:12px;font-size:.95rem;font-weight:700;letter-spacing:-.015em}
+    .monogram{display:grid;place-items:center;border:1.5px solid var(--accent);color:var(--accent);border-radius:10px;width:40px;height:40px;font:700 1rem var(--monofont)}
+    .navlinks{display:flex;align-items:center;gap:28px;font-size:.9rem;font-weight:550}
+    .navlinks>a:not(.nav-github){color:var(--muted)}
+    .navlinks>a:hover{color:var(--accent)}
+    .nav-github{border:1px solid var(--line);border-radius:8px;padding:8px 14px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+    .github-icon{width:18px;height:18px;fill:currentColor;flex:none}
+    .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:64px;padding:92px 0 82px;min-height:560px}
+    .kicker{font:600 .85rem/1.5 var(--monofont);color:var(--accent);letter-spacing:.09em;text-transform:uppercase;margin:0 0 22px}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(3.2rem,6.6vw,5.8rem);line-height:1.01;letter-spacing:-.075em;margin-bottom:22px;font-weight:750}
+    .hero-role{font-size:clamp(1.3rem,2vw,1.65rem);color:var(--light);line-height:1.35;letter-spacing:-.03em;margin-bottom:20px;font-weight:600}
+    .hero p.lead{font-size:1.04rem;color:var(--muted);max-width:540px;margin-bottom:30px}
+    .actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:9px;padding:12px 22px;min-height:48px;font-size:.95rem;font-weight:700;transition:transform .18s,background .18s,border-color .18s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.primary{background:var(--accent);color:#231a12;border:1px solid var(--accent)}
+    .btn.primary:hover{background:#ffcc9b}
+    .btn.secondary{background:transparent;color:var(--ink);border:1px solid #55697a}
+    .btn.secondary:hover{border-color:var(--accent);color:var(--accent)}
+    .hero-visual{padding:24px;position:relative;isolation:isolate}
+    .hero-visual::before{content:"";position:absolute;inset:0;border-radius:var(--radius);background-image:linear-gradient(90deg,rgba(126,157,178,.10) 1px,transparent 1px),linear-gradient(rgba(126,157,178,.10) 1px,transparent 1px);background-size:30px 30px;z-index:-1;mask-image:linear-gradient(to bottom right,#000 60%,transparent)}
+    .focus-board{position:relative;background:linear-gradient(145deg,#1b2a36,#15222d);border:1px solid #516676;border-radius:16px;box-shadow:0 24px 50px #0b11174d;overflow:hidden}
+    .focus-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:17px 18px 15px}
+    .focus-heading strong{font-size:1.04rem;font-weight:700;letter-spacing:-.02em}
+    .focus-heading span{font:500 .73rem/1.4 var(--monofont);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+    .focus-list{padding:5px 14px 11px}
+    .domain-row{display:grid;grid-template-columns:49px minmax(0,1fr);align-items:center;gap:14px;border:1px solid transparent;padding:14px 10px;border-radius:9px;min-width:0;transition:background .18s,border-color .18s}
+    .domain-row+.domain-row{border-top:1px solid #344754}
+    .domain-row:hover{background:#223745;border-color:#526b7b}
+    .domain-row:focus-visible{outline-offset:0}
+    .domain-icon{display:grid;place-items:center;width:49px;height:49px;border-radius:11px;border:1px solid #6b5946;background:#352c26;color:var(--accent)}
+    .domain-icon svg{width:28px;height:28px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .domain-row.data .domain-icon{color:#b4cce4;background:#263c4e;border-color:#536e83}
+    .domain-row.ui .domain-icon{color:#a4d8c0;background:#233e38;border-color:#46695c}
+    .domain-copy{min-width:0}
+    .domain-copy strong{font-weight:700;font-size:1.05rem;line-height:1.3;letter-spacing:-.02em;display:block;margin-bottom:3px}
+    .domain-copy .domain-project{color:#d0dce3;font-size:.84rem;line-height:1.4;display:block;overflow-wrap:anywhere}
+    .domain-copy .domain-detail{display:block;color:#9fb4c2;font:500 .73rem/1.4 var(--monofont);margin-top:4px}
+    .domain-row.ai .domain-detail{color:#f1c596}
+    .section{padding:72px 0 78px;border-top:1px solid var(--line);scroll-margin-top:20px}
+    .heading-row{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:36px}
+    .section h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.13;letter-spacing:-.045em;margin-bottom:0}
+    .section-intro{max-width:420px;color:var(--muted);margin-bottom:2px;font-size:.99rem}
+    .section .kicker{margin-bottom:12px}
+    .featured{background:var(--panel);border:1px solid #6a5846;border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);margin-bottom:32px}
+    .featured-copy{padding:32px 32px 30px}
+    .featured-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .featured-meta .label{font:600 .79rem/1.4 var(--monofont);letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+    .featured-status{border:1px solid #735c45;background:#392a20;color:#ffd1a4;border-radius:6px;padding:5px 9px;font-size:.79rem;line-height:1.2;font-weight:650}
+    .featured-team{font-size:.85rem;color:var(--muted)}
+    .featured h3{font-size:clamp(1.75rem,3vw,2.4rem);letter-spacing:-.045em;line-height:1.13;margin:0 0 16px}
+    .featured-copy p{color:var(--muted);font-size:1rem;margin-bottom:18px;max-width:660px}
+    .featured-copy p strong{color:var(--ink);font-weight:650}
+    .featured .scope{margin-bottom:0;color:#c6d3db;font-size:.93rem}
+    .feature-side{position:relative;isolation:isolate;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:17px;padding:28px 24px;background:#192c39;border-left:1px solid #40515a}
+    .feature-side::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,#b8c7d114 1px,transparent 1px),linear-gradient(#b8c7d114 1px,transparent 1px);background-size:26px 26px;z-index:-1;mask-image:linear-gradient(145deg,#000,transparent 95%)}
+    .flow-label{color:var(--muted);font:600 .75rem/1.3 var(--monofont);text-transform:uppercase;letter-spacing:.07em;margin:0}
+    .flow{display:grid;gap:0}
+    .flow-step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:11px;align-items:center;background:#14232e;border:1px solid #526b7b;padding:10px 12px;border-radius:9px}
+    .flow-step .icon{color:var(--accent);width:32px;height:32px;background:#233847;border-radius:7px;display:grid;place-items:center}
+    .flow-step svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .flow-step strong{font-size:.9rem;display:block;line-height:1.3}
+    .flow-step span{font-size:.76rem;color:var(--muted);display:block;line-height:1.35;margin-top:2px}
+    .flow-line{height:12px;border-left:1px dashed #89a1b0;margin-left:28px}
+    .feature-stack{border-top:1px solid #47616e;padding-top:15px}
+    .feature-stack .flow-label{margin-bottom:9px}
+    .feature-stack .tags{gap:6px}
+    .feature-stack .tag{font-size:.78rem}
+    .dust-project{border-color:#52697e}
+    .dust-project .featured-meta .label{color:#b4cce4}
+    .dust-project .feature-side{background:#1a2b39}
+    .dust-project .feature-side::before{mask-image:linear-gradient(135deg,#000,transparent 90%)}
+    .dust-project .limitations{border-left:2px solid #85afca;padding-left:13px;color:#cbd9df;margin:20px 0 0;font-size:.89rem;line-height:1.55}
+    .dust-project .limitations strong{color:#d1e6f7}
+    .model-chart{background:#14232e;border:1px solid #425b6b;border-radius:12px;padding:19px 17px 15px;margin:0}
+    .model-chart figcaption{font-weight:700;letter-spacing:-.015em;font-size:1.05rem;line-height:1.35;margin-bottom:4px}
+    .chart-subtitle{font-size:.82rem;color:var(--muted);margin:0 0 18px;line-height:1.4}
+    .chart-row{margin:0 0 15px}
+    .chart-row:last-of-type{margin-bottom:10px}
+    .chart-values{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px;line-height:1.4}
+    .chart-values strong{font-weight:600;font-size:.85rem;color:#e2eaf0}
+    .chart-values .chart-value{font:700 .86rem var(--monofont);color:#d2e2ed}
+    .chart-row.selected .chart-values strong,.chart-row.selected .chart-value{color:var(--accent)}
+    .chart-track{height:10px;background:#253744;border-radius:4px;overflow:hidden}
+    .chart-track span{display:block;width:var(--bar);height:100%;background:#91aebf;border-radius:4px}
+    .chart-row.selected .chart-track span{background:#ffb870}
+    .chart-row.baseline .chart-track span{background:#829ab0}
+    .chart-axis{display:flex;justify-content:space-between;font:500 .74rem var(--monofont);color:#a8bdc9;margin-top:0}
+    .chart-note{font-size:.77rem;color:#b7c8d2;line-height:1.45;margin:12px 0 0}
+    .night-run{border-color:#465c6d}
+    .night-run .featured-meta .label{color:#a4d8c0}
+    .night-run .feature-side{background:#172b35}
+    .night-run .feature-side::before{mask-image:linear-gradient(155deg,#000,transparent 85%)}
+    .race-illustration{display:block;width:min(100%,300px);height:auto;margin:0 auto;filter:drop-shadow(0 16px 20px #0a14196b)}
+    .night-run .test-note{border-left:2px solid #78a991;padding-left:13px;color:#cbd9df;margin:20px 0 0;font-size:.89rem;line-height:1.55}
+    .night-run .test-note strong{color:#c1ecd5}
+    .major-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:0 0 35px}
+    .major-card{display:grid;grid-template-columns:minmax(0,1fr) 132px;border-radius:14px;border:1px solid var(--line);background:var(--panel);overflow:hidden;min-width:0}
+    .major-copy{padding:22px 20px 24px;min-width:0}
+    .major-copy .project-meta{margin-bottom:9px}
+    .major-copy h3{font-size:1.24rem;font-weight:700;line-height:1.28;letter-spacing:-.025em;margin-bottom:8px}
+    .major-copy p:not(.project-meta){font-size:.93rem;line-height:1.6;margin:0;color:var(--muted)}
+    .major-visual{display:grid;place-items:center;background:#192c39;border-left:1px solid var(--line);position:relative;isolation:isolate;padding:13px}
+    .major-visual::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,#a8c2b315 1px,transparent 1px),linear-gradient(#a8c2b315 1px,transparent 1px);background-size:22px 22px;z-index:-1;mask-image:linear-gradient(135deg,#000,transparent)}
+    .major-visual svg{width:100%;max-width:108px;height:auto;display:block}
+    .coursework-title{font-size:1.25rem;margin:0 0 15px;letter-spacing:-.02em;font-weight:650}
+    .work-grid{display:grid;grid-template-columns:1.04fr .96fr .96fr;gap:16px}
+    .project{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column;min-width:0}
+    .project-media{min-height:155px;position:relative;display:grid;place-items:center;padding:20px 14px;background:#192c39;border-bottom:1px solid var(--line)}
+    .project-media::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,#a8c2b309 1px,transparent 1px),linear-gradient(#a8c2b309 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+    .project-media>*{position:relative}
+    .syntax-demo{display:grid;gap:12px;max-width:100%;text-align:center;font-family:var(--monofont)}
+    .brackets{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+    .brackets span{display:grid;place-items:center;width:32px;height:43px;border-radius:7px;border:1px solid #607a87;font-size:1.25rem;background:#1d3441}
+    .brackets span:nth-child(3n+1){color:#ffca8d}
+    .brackets span:nth-child(3n+2){color:#b6d8f0}
+    .brackets span:nth-child(3n){color:#abd7ba}
+    .syntax-caption{color:#a8d8bc;font-size:.78rem;letter-spacing:.01em}
+    .game-board{display:grid;grid-template-columns:repeat(3,37px);gap:5px}
+    .game-board span{width:37px;height:37px;background:#152430;border:1px solid #415b6c;display:grid;place-items:center;font:700 1.15rem var(--monofont);border-radius:6px;color:#dfe9f3}
+    .game-board .x{color:#ffb870}
+    .game-board .o{color:#a0d2b7}
+    .graph{width:180px;height:126px;max-width:100%;display:block}
+    .project-copy{padding:22px 22px 24px;flex:1;display:flex;flex-direction:column}
+    .project-meta{color:var(--accent);font:600 .78rem/1.4 var(--monofont);margin-bottom:10px}
+    .project h3{font-size:1.35rem;line-height:1.3;letter-spacing:-.025em;margin-bottom:11px}
+    .project-copy>p:not(.project-meta){color:var(--muted);font-size:.95rem;margin-bottom:20px;flex:1}
+    .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+    .tag{font-size:.76rem;line-height:1.3;border:1px solid #48606e;background:#1d303b;color:#dce6ee;padding:5px 9px;border-radius:6px}
+    .about-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:65px;align-items:start}
+    .about-text{font-size:1.04rem;color:var(--muted);max-width:570px}
+    .about-text strong{color:var(--ink)}
+    .education{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin-top:28px}
+    .education .eyebrow{font-size:.85rem;color:var(--muted);margin-bottom:4px}
+    .education h3{font-size:1.15rem;margin-bottom:4px;color:var(--ink);letter-spacing:-.02em;line-height:1.35}
+    .education p{font-size:.95rem;margin:0;color:var(--muted)}
+    #skills{scroll-margin-top:20px}
+    .skillbox{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+    .skill-head{font-size:1.04rem;font-weight:700;padding:18px 22px;border-bottom:1px solid var(--line)}
+    .skillline{display:grid;grid-template-columns:133px 1fr;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line)}
+    .skillline:last-child{border-bottom:none}
+    .skillline dt{font:600 .78rem var(--monofont);align-self:center;color:var(--accent)}
+    .skillline dd{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}
+    .learn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+    .learn article{background:#14212c;border:1px solid var(--line);border-radius:12px;padding:22px}
+    .learn h3{font-size:1.13rem;letter-spacing:-.02em;margin:0 0 8px;line-height:1.3}
+    .learn p{font-size:.94rem;color:var(--muted);margin:0}
+    .contact{border-top:1px solid var(--line);padding:66px 0 62px}
+    .contact-panel{isolation:isolate;position:relative;overflow:hidden;background:#223440;border:1px solid #476075;border-radius:var(--radius);padding:42px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+    .contact-panel::after{content:"";background-image:radial-gradient(#9cb2b73d 1px,transparent 1px);background-size:13px 13px;position:absolute;inset:0 0 0 62%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000)}
+    .contact-panel .kicker{margin-bottom:10px}
+    .contact-panel h2{font-size:clamp(1.9rem,3.9vw,2.8rem);line-height:1.13;letter-spacing:-.045em;margin-bottom:12px}
+    .contact-panel p{color:var(--muted);max-width:550px;margin-bottom:0;font-size:.98rem}
+    .footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 0 34px;color:var(--muted);font-size:.84rem;border-top:1px solid var(--line)}
+    .footer a:hover{color:var(--accent)}
+    @media(max-width:900px){
+      .hero{gap:30px;padding:68px 0 64px;min-height:0}
+      .hero-visual{padding:13px}
+      .featured-copy{padding:26px}
+      .feature-side{padding:22px 18px}
+      .major-card{grid-template-columns:minmax(0,1fr) 105px}
+      .major-copy{padding:18px 16px 20px}
+      .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .project:last-child{grid-column:1/-1;display:grid;grid-template-columns:.65fr 1.35fr}
+      .project:last-child .project-media{border-bottom:0;border-right:1px solid var(--line)}
+      .about-grid{gap:32px}
+      .skillline{grid-template-columns:1fr;gap:6px}
+    }
+    @media(max-width:650px){
+      .shell{width:calc(100% - 36px)}
+      .nav{gap:12px;align-items:flex-start;flex-wrap:wrap;padding:20px 0 14px}
+      .navlinks{width:100%;justify-content:space-between;gap:12px;font-size:.86rem;order:2}
+      .identity{font-size:.95rem}
+      .monogram{width:35px;height:35px}
+      .nav-github{padding:5px 9px}
+      .hero{grid-template-columns:1fr;gap:28px;padding:48px 0 46px}
+      h1{font-size:clamp(3rem,13vw,4.3rem);margin-bottom:18px}
+      .kicker{font-size:.77rem;margin-bottom:15px}
+      .hero-role{margin-bottom:14px}
+      .hero p.lead{margin-bottom:22px}
+      .btn{padding:11px 16px;min-height:46px}
+      .hero-visual{padding:8px}
+      .focus-heading{padding:15px 17px}
+      .focus-list{padding:5px 11px 9px}
+      .domain-row{gap:12px;padding:12px 8px}
+      .section{padding:46px 0 50px}
+      .heading-row{display:block;margin-bottom:25px}
+      .section h2{margin-bottom:12px}
+      .section-intro{max-width:none}
+      .featured{grid-template-columns:1fr;margin-bottom:27px}
+      .featured-copy{padding:23px 20px}
+      .feature-side{border-left:0;border-top:1px solid #40515a;padding:23px 20px}
+      .featured-meta{gap:7px}
+      .flow-step{padding:11px 12px}
+      .coursework-title{font-size:1.14rem}
+      .major-grid{grid-template-columns:1fr;gap:12px;margin-bottom:28px}
+      .major-card{grid-template-columns:minmax(0,1fr) 96px}
+      .major-copy{padding:19px 16px 20px}
+      .major-visual{padding:9px}
+      .night-run .test-note,.dust-project .limitations{margin-top:16px}
+      .model-chart{padding:16px 14px 14px}
+      .work-grid{grid-template-columns:1fr}
+      .project:last-child{display:flex;grid-column:auto}
+      .project:last-child .project-media{border-right:0;border-bottom:1px solid var(--line)}
+      .about-grid{grid-template-columns:1fr;gap:24px}
+      .skillline{grid-template-columns:108px 1fr;gap:10px;padding:14px 18px}
+      .skill-head{padding:16px 18px}
+      .learn{grid-template-columns:1fr;margin-top:20px;gap:12px}
+      .contact{padding:45px 0}
+      .contact-panel{display:block;padding:26px 23px}
+      .contact-panel .btn{margin-top:24px}
+      .footer{align-items:flex-start;font-size:.8rem;gap:10px;padding:20px 0 28px}
+    }
+    @media(max-width:350px){
+      .shell{width:calc(100% - 28px)}
+      .navlinks{gap:8px;font-size:.76rem}
+      .nav-github{padding:4px 7px}
+      .actions{gap:8px}
+      .btn{padding:10px 12px}
+      .skillline{grid-template-columns:1fr;gap:5px}
+      .focus-heading{padding:14px 12px;gap:9px}
+      .focus-heading span{font-size:.68rem}
+      .domain-row{grid-template-columns:42px minmax(0,1fr);gap:9px}
+      .domain-icon{width:42px;height:42px}
+      .domain-copy strong{font-size:.98rem}
+      .brackets span{width:29px}
+      .major-card{grid-template-columns:minmax(0,1fr) 72px}
+      .major-copy{padding:17px 13px}
+      .major-visual{padding:6px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .btn,.domain-row{transition:none}
+      .btn:hover{transform:none}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#home" class="identity"><span class="monogram" aria-hidden="true">MS</span><span>Mehar Ali Shah</span></a>
+      <div class="navlinks">
+        <a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a>
+        <a class="nav-github" href="https://github.com/mehars92"><svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.6-2.8 5.62-5.48 5.92.43.38.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.3 0 .32.22.7.83.58A12 12 0 0 0 12 0z"/></svg> GitHub</a>
+      </div>
+    </nav>
+  </header>
+  <main class="shell" id="main" tabindex="-1">
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="kicker">Software engineering student</p>
+        <h1 id="hero-title">Mehar Ali Shah.</h1>
+        <p class="hero-role">Software engineering across AI, data and interfaces.</p>
+        <p class="lead">I'm a BS Software Engineering student at COMSATS University Islamabad, Abbottabad Campus. My academic and team projects span multi-agent system design, machine learning evaluation, desktop game development and Flutter interfaces.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">Explore my work</a>
+          <a class="btn secondary" href="https://github.com/mehars92"><svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.6-2.8 5.62-5.48 5.92.43.38.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.3 0 .32.22.7.83.58A12 12 0 0 0 12 0z"/></svg> View GitHub</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="focus-board" aria-labelledby="focus-heading">
+          <div class="focus-heading"><strong id="focus-heading">Project areas</strong><span>Explore my work</span></div>
+          <div class="focus-list">
+            <a class="domain-row ai" href="#fyp-title">
+              <span class="domain-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32">
+                  <path d="M16 8v5M7 22v-4h18v4M16 18v4"/>
+                  <rect x="12" y="3" width="8" height="6" rx="2"/>
+                  <rect x="3" y="23" width="8" height="6" rx="2"/>
+                  <rect x="12" y="23" width="8" height="6" rx="2"/>
+                  <rect x="21" y="23" width="8" height="6" rx="2"/>
+                  <circle cx="16" cy="15.5" r="2"/>
+                </svg>
+              </span>
+              <span class="domain-copy"><strong>AI system design</strong><span class="domain-project">Multi-Agent Flight Finder</span><span class="domain-detail">Final-year project · In progress</span></span>
+            </a>
+            <a class="domain-row data" href="#dust-title">
+              <span class="domain-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32">
+                  <path d="M5 4v23h23M10 23v-6m7 6V10m7 13V5"/>
+                  <circle cx="10" cy="13.5" r="1.7"/><circle cx="17" cy="7" r="1.7"/><circle cx="24" cy="2.5" r="1.7"/>
+                </svg>
+              </span>
+              <span class="domain-copy"><strong>Applied data science</strong><span class="domain-project">Roadside Dust Visibility</span><span class="domain-detail">ML modeling &amp; evaluation</span></span>
+            </a>
+            <a class="domain-row ui" href="#night-run-title">
+              <span class="domain-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32">
+                  <rect x="3" y="5" width="22" height="16" rx="2"/>
+                  <path d="M3 9h22M10 25h7m-3-4v4"/>
+                  <rect x="19" y="13" width="10" height="16" rx="2"/>
+                  <path d="M22 26h4"/>
+                </svg>
+              </span>
+              <span class="domain-copy"><strong>Desktop &amp; UI development</strong><span class="domain-project">Night Run and Flutter projects</span><span class="domain-detail">C# · WPF · Flutter</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="work" class="section" aria-labelledby="work-title">
+      <div class="heading-row">
+        <div><p class="kicker">Portfolio</p><h2 id="work-title">Selected projects</h2></div>
+        <p class="section-intro">From final-year system design and machine learning evaluation to game development, UI studies and programming coursework.</p>
+      </div>
+      <article class="featured" aria-labelledby="fyp-title">
+        <div class="featured-copy">
+          <div class="featured-meta">
+            <span class="label">Final Year Project</span>
+            <span class="featured-status">In progress</span>
+            <span class="featured-team">Team of 3</span>
+          </div>
+          <h3 id="fyp-title">Multi-Agent Flight Finder</h3>
+          <p>A planned web application designed to search for flights, normalize available options, rank relevant results and summarize comparisons. The scope is flight discovery, not booking.</p>
+          <p><strong>Planning and design:</strong> the team report documents requirements, system architecture, the data model, UML and data-flow diagrams, and Search and Results screen mockups in Figma.</p>
+          <p class="scope"><strong>Planned scope:</strong> one-way flight search first, with round-trip search to follow.</p>
+        </div>
+        <div class="feature-side">
+          <p class="flow-label">Planned user workflow</p>
+          <div class="flow" aria-label="Planned conceptual workflow: search flights, normalize and rank results, summarize options.">
+            <div class="flow-step">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span>
+              <div><strong>Search flights</strong><span>Start with travel criteria</span></div>
+            </div>
+            <div class="flow-line" aria-hidden="true"></div>
+            <div class="flow-step">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14M7 12h10M9 19h6"/><path d="m3 7 2-2-2-2m18 8-4 0m-2 8 3 0"/></svg></span>
+              <div><strong>Normalize &amp; rank</strong><span>Organize comparable options</span></div>
+            </div>
+            <div class="flow-line" aria-hidden="true"></div>
+            <div class="flow-step">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+              <div><strong>Summarize results</strong><span>Present a clear comparison</span></div>
+            </div>
+          </div>
+          <div class="feature-stack">
+            <p class="flow-label">Planned technology stack</p>
+            <div class="tags"><span class="tag">React.js</span><span class="tag">Django</span><span class="tag">SQLite</span><span class="tag">CrewAI</span><span class="tag">Browserbase</span><span class="tag">Playwright</span><span class="tag">DeepSeek-R1 via Ollama</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="featured dust-project" aria-labelledby="dust-title">
+        <div class="featured-copy">
+          <div class="featured-meta">
+            <span class="label">Data science capstone</span>
+            <span class="featured-team">Team of 3</span>
+          </div>
+          <h3 id="dust-title">Roadside Dust Visibility</h3>
+          <p>A machine learning study using 200 manual roadside observations across nine site codes, recorded by seven observers. The target was a subjective visual dust score from 0 to 3, not a PM2.5 or air-quality measurement.</p>
+          <p><strong>My role:</strong> machine learning models, evaluation and report. We compared Linear Regression, Decision Tree and Random Forest with a predict-the-mean baseline, using grouped cross-validation to mitigate data leakage.</p>
+          <p><strong>Reported results:</strong> Random Forest was selected among the trained models, with RMSE 1.022, MAE 0.925 and R² 0.11. The mean baseline had a lower MAE of 0.892. The team also produced an interactive Streamlit dashboard.</p>
+          <p class="limitations"><strong>Limitations:</strong> a weak traffic association and a limited convenience sample mean the findings are preliminary; more data is needed.</p>
+        </div>
+        <div class="feature-side">
+          <figure class="model-chart" aria-labelledby="dust-chart-title">
+            <figcaption id="dust-chart-title">Reported RMSE comparison</figcaption>
+            <p class="chart-subtitle">Grouped cross-validation · lower is better</p>
+            <div class="chart-row">
+              <div class="chart-values"><strong>Linear Regression</strong><span class="chart-value">1.428</span></div>
+              <div class="chart-track" aria-hidden="true"><span style="--bar:95.2%"></span></div>
+            </div>
+            <div class="chart-row">
+              <div class="chart-values"><strong>Decision Tree</strong><span class="chart-value">1.446</span></div>
+              <div class="chart-track" aria-hidden="true"><span style="--bar:96.4%"></span></div>
+            </div>
+            <div class="chart-row selected">
+              <div class="chart-values"><strong>Random Forest</strong><span class="chart-value">1.022</span></div>
+              <div class="chart-track" aria-hidden="true"><span style="--bar:68.1333%"></span></div>
+            </div>
+            <div class="chart-row baseline">
+              <div class="chart-values"><strong>Mean baseline</strong><span class="chart-value">1.181</span></div>
+              <div class="chart-track" aria-hidden="true"><span style="--bar:78.7333%"></span></div>
+            </div>
+            <div class="chart-axis" aria-hidden="true"><span>0</span><span>1.5</span></div>
+            <p class="chart-note">These are reported model evaluation values, not a measurement of air quality.</p>
+          </figure>
+          <div class="feature-stack">
+            <p class="flow-label">Project technology</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">scikit-learn</span><span class="tag">Streamlit (team)</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="featured night-run" aria-labelledby="night-run-title">
+        <div class="featured-copy">
+          <div class="featured-meta">
+            <span class="label">Game development</span>
+            <span class="featured-team">Two-person lab team</span>
+          </div>
+          <h3 id="night-run-title">Night Run</h3>
+          <p>A 2D top-down car racing game built with C# and WPF on .NET Framework 4.7.2 for Windows, adapted from a MOO ICT tutorial. The team also created an offline HTML Canvas and JavaScript adaptation with touch input.</p>
+          <p><strong>My contributions:</strong> power-ups, collision handling, coin collection, garage purchases, local saves and race states. I also tested shield behavior and purchase validation.</p>
+          <p class="scope"><strong>Team improvements:</strong> elapsed-clock behavior, spaced traffic, scoring and local progression.</p>
+          <p class="test-note"><strong>Testing:</strong> 10 controlled browser logic checks passed with storage stubbed. The Windows code was reviewed, but the native build and profile persistence across restarts were not validated.</p>
+        </div>
+        <div class="feature-side">
+          <p class="flow-label">Top-down racing concept · illustration</p>
+          <svg class="race-illustration" viewBox="0 0 300 254" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="road-night" x1="0" x2="0" y1="0" y2="1">
+                <stop stop-color="#202f3c"/><stop offset="1" stop-color="#253c49"/>
+              </linearGradient>
+              <linearGradient id="car-amber" x1="0" x2="1" y1="0" y2="0">
+                <stop stop-color="#dfa166"/><stop offset="0.5" stop-color="#ffbf79"/><stop offset="1" stop-color="#d99b61"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="296" height="250" rx="16" fill="#101e28" stroke="#577182" stroke-width="2"/>
+            <rect x="46" y="3" width="208" height="248" rx="12" fill="url(#road-night)"/>
+            <g stroke="#95aab5" stroke-width="2" stroke-linecap="round" opacity=".68">
+              <path d="M46 15V239M254 15V239"/>
+              <path d="M115 6V248M185 6V248" stroke-dasharray="17 17" opacity=".55"/>
+            </g>
+            <g fill="#536b79">
+              <rect x="17" y="36" width="17" height="5" rx="2"/><rect x="17" y="98" width="17" height="5" rx="2"/><rect x="17" y="160" width="17" height="5" rx="2"/><rect x="266" y="66" width="17" height="5" rx="2"/><rect x="266" y="128" width="17" height="5" rx="2"/><rect x="266" y="190" width="17" height="5" rx="2"/>
+            </g>
+            <g transform="translate(72 27)">
+              <rect x="-4" y="5" width="37" height="46" rx="6" fill="#14212a"/>
+              <rect x="-4" y="12" width="4" height="11" rx="1.5" fill="#09151d"/><rect x="29" y="12" width="4" height="11" rx="1.5" fill="#09151d"/><rect x="-4" y="34" width="4" height="11" rx="1.5" fill="#09151d"/><rect x="29" y="34" width="4" height="11" rx="1.5" fill="#09151d"/>
+              <rect width="29" height="52" rx="8" fill="#9acfb4"/>
+              <rect x="5" y="8" width="19" height="13" rx="3" fill="#2e5362"/>
+              <rect x="6" y="34" width="17" height="9" rx="2" fill="#335c68"/>
+              <path d="M5 4h6M18 4h6" stroke="#e6f4d6" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(200 101)">
+              <rect x="-4" y="4" width="37" height="46" rx="6" fill="#14212a"/>
+              <rect x="-4" y="11" width="4" height="12" rx="1.5" fill="#09151d"/><rect x="29" y="11" width="4" height="12" rx="1.5" fill="#09151d"/><rect x="-4" y="32" width="4" height="12" rx="1.5" fill="#09151d"/><rect x="29" y="32" width="4" height="12" rx="1.5" fill="#09151d"/>
+              <rect width="29" height="52" rx="8" fill="#b4cce4"/>
+              <rect x="5" y="9" width="19" height="13" rx="3" fill="#2e5362"/>
+              <rect x="6" y="34" width="17" height="9" rx="2" fill="#335c68"/>
+              <path d="M5 4h6M18 4h6" stroke="#e2f4f7" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(134 167)">
+              <ellipse cx="16" cy="31" rx="29" ry="43" fill="#9ed9bd15" stroke="#9ed9bd85" stroke-width="1.5"/>
+              <rect x="-4" y="5" width="40" height="49" rx="6" fill="#14212a"/>
+              <rect x="-4" y="12" width="4" height="12" rx="1.5" fill="#09151d"/><rect x="32" y="12" width="4" height="12" rx="1.5" fill="#09151d"/><rect x="-4" y="39" width="4" height="12" rx="1.5" fill="#09151d"/><rect x="32" y="39" width="4" height="12" rx="1.5" fill="#09151d"/>
+              <rect width="32" height="57" rx="8" fill="url(#car-amber)"/>
+              <rect x="6" y="11" width="20" height="15" rx="3" fill="#2a4c5c"/>
+              <rect x="7" y="36" width="18" height="10" rx="2" fill="#315767"/>
+              <path d="M6 5h6M20 5h6" stroke="#fff0b9" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g fill="#ffb870" stroke="#f5d2a5" stroke-width="1.5">
+              <circle cx="150" cy="54" r="8"/><circle cx="150" cy="83" r="8"/><circle cx="150" cy="112" r="8"/>
+            </g>
+          </svg>
+          <div class="feature-stack">
+            <p class="flow-label">Project technology</p>
+            <div class="tags"><span class="tag">C#</span><span class="tag">WPF</span><span class="tag">.NET Framework</span><span class="tag">HTML Canvas</span><span class="tag">JavaScript</span></div>
+          </div>
+        </div>
+      </article>
+      <h3 class="coursework-title">More projects</h3>
+      <div class="major-grid">
+        <article class="major-card">
+          <div class="major-copy">
+            <p class="project-meta">C# · WPF</p>
+            <h3>Clicky Game</h3>
+            <p>A game project developed using C# and the WPF desktop application framework.</p>
+          </div>
+          <div class="major-visual" aria-hidden="true">
+            <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+              <rect x="13" y="24" width="84" height="59" rx="12" fill="#203642" stroke="#6c8796"/>
+              <rect x="22" y="32" width="66" height="42" rx="7" fill="#304c5b"/>
+              <circle cx="51" cy="53" r="14" fill="#ffb870"/>
+              <path d="m60 55 18 13-8 2-2 8-8-23Z" fill="#e6f1f4" stroke="#192c39" stroke-width="1.8" stroke-linejoin="round"/>
+              <g stroke="#b5cad5" stroke-width="2" stroke-linecap="round"><path d="M51 19v-5M41 21l-4-5M61 21l4-5"/></g>
+            </svg>
+          </div>
+        </article>
+        <article class="major-card">
+          <div class="major-copy">
+            <p class="project-meta">DATA SCIENCE · REGRESSION</p>
+            <h3>Plant Growth Prediction</h3>
+            <p>A data science project focused on exploring regression to predict plant growth.</p>
+          </div>
+          <div class="major-visual" aria-hidden="true">
+            <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+              <path d="M55 73V26" stroke="#a0d2b7" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M55 43C39 43 31 35 30 22c14 0 25 7 25 21ZM55 59c16 0 25-8 26-21-15 0-26 7-26 21Z" fill="#a0d2b7"/>
+              <path d="M38 68h34l-5 22H43l-5-22Z" fill="#b4cce4"/>
+              <path d="M35 66h40v8H35Z" fill="#d3e2ef"/>
+              <path d="M20 92h70M21 92V18" fill="none" stroke="#91a6b6" stroke-width="1.3" opacity=".7"/>
+            </svg>
+          </div>
+        </article>
+        <article class="major-card">
+          <div class="major-copy">
+            <p class="project-meta">FLUTTER · LAYOUT STUDY</p>
+            <h3>Stanford CS Website Layout</h3>
+            <p>A Flutter layout recreation as a UI study of the Stanford CS website. A layout study, not affiliated with Stanford.</p>
+          </div>
+          <div class="major-visual" aria-hidden="true">
+            <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+              <rect x="9" y="22" width="92" height="66" rx="8" fill="#263e4c" stroke="#7490a0"/>
+              <path d="M9 36h92" stroke="#668294" stroke-width="1.5"/>
+              <circle cx="18" cy="29" r="2" fill="#ffb870"/><circle cx="25" cy="29" r="2" fill="#a0d2b7"/>
+              <rect x="17" y="44" width="35" height="28" rx="3" fill="#6f91a6"/>
+              <rect x="59" y="45" width="32" height="5" rx="2.5" fill="#d9e5eb"/>
+              <rect x="59" y="55" width="24" height="4" rx="2" fill="#a9bdc9"/>
+              <rect x="59" y="64" width="29" height="4" rx="2" fill="#a9bdc9"/>
+              <rect x="17" y="78" width="74" height="3" rx="1.5" fill="#7893a4"/>
+            </svg>
+          </div>
+        </article>
+        <article class="major-card">
+          <div class="major-copy">
+            <p class="project-meta">FLUTTER · UI CONCEPT</p>
+            <h3>SadaPay-inspired Banking Dashboard</h3>
+            <p>A Flutter banking dashboard UI concept inspired by SadaPay. A design exercise, not a functioning banking app or an official SadaPay project.</p>
+          </div>
+          <div class="major-visual" aria-hidden="true">
+            <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+              <rect x="25" y="8" width="60" height="94" rx="10" fill="#142530" stroke="#6d8797" stroke-width="2"/>
+              <rect x="32" y="17" width="46" height="19" rx="5" fill="#a0d2b7"/>
+              <rect x="38" y="24" width="24" height="3" rx="1.5" fill="#315d61"/>
+              <rect x="32" y="44" width="46" height="13" rx="4" fill="#314c5c"/>
+              <rect x="32" y="63" width="46" height="13" rx="4" fill="#314c5c"/>
+              <circle cx="40" cy="50.5" r="3.5" fill="#ffb870"/>
+              <circle cx="40" cy="69.5" r="3.5" fill="#b4cce4"/>
+              <path d="M48 50.5h22M48 69.5h17" stroke="#a9bdc9" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="45" y="89" width="20" height="3" rx="1.5" fill="#668294"/>
+            </svg>
+          </div>
+        </article>
+      </div>
+      <h3 class="coursework-title">Programming coursework</h3>
+      <div class="work-grid">
+        <article class="project">
+          <div class="project-media" aria-hidden="true">
+            <div class="syntax-demo">
+              <div class="brackets"><span>{</span><span>[</span><span>(</span><span>)</span><span>]</span><span>}</span></div>
+              <div class="syntax-caption">✓ Correctly nested</div>
+            </div>
+          </div>
+          <div class="project-copy">
+            <p class="project-meta">JAVA · DSA EXERCISE</p>
+            <h3>Balanced brackets validator</h3>
+            <p>Checks whether parentheses, brackets and braces are correctly matched and nested using a stack-based approach.</p>
+            <div class="tags"><span class="tag">Java</span><span class="tag">Stacks</span><span class="tag">Validation</span></div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-media" aria-hidden="true">
+            <div class="game-board">
+              <span class="x">X</span><span class="o">O</span><span class="x">X</span>
+              <span></span><span class="o">O</span><span></span>
+              <span class="x">X</span><span></span><span></span>
+            </div>
+          </div>
+          <div class="project-copy">
+            <p class="project-meta">PYTHON · AI EXERCISE</p>
+            <h3>Tic-tac-toe Minimax</h3>
+            <p>Explores decision-making in a two-player game by evaluating possible moves and anticipating an opponent's choices.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Minimax</span><span class="tag">Game search</span></div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-media" aria-hidden="true">
+            <svg class="graph" viewBox="0 0 180 126" xmlns="http://www.w3.org/2000/svg">
+              <g fill="none" stroke="#7791a1" stroke-width="2.5">
+                <path d="M31 36 87 22 143 42 123 98 56 101 31 36M31 36 94 61 87 22M94 61 143 42M94 61 123 98M94 61 56 101"/>
+              </g>
+              <g stroke="#172a35" stroke-width="3">
+                <circle cx="31" cy="36" r="13" fill="#ffb870"/>
+                <circle cx="87" cy="22" r="13" fill="#a0d2b7"/>
+                <circle cx="143" cy="42" r="13" fill="#ffb870"/>
+                <circle cx="123" cy="98" r="13" fill="#a0d2b7"/>
+                <circle cx="56" cy="101" r="13" fill="#b3cfe8"/>
+                <circle cx="94" cy="61" r="13" fill="#c1afe9"/>
+              </g>
+            </svg>
+          </div>
+          <div class="project-copy">
+            <p class="project-meta">PYTHON · AI EXERCISE</p>
+            <h3>Map coloring with CSP</h3>
+            <p>Models Australian map coloring as a constraint satisfaction problem, using backtracking to assign colors without conflicting adjacent regions.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">CSP</span><span class="tag">Backtracking</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="heading-row"><div><p class="kicker">About me</p><h2 id="about-title">Building the fundamentals.</h2></div></div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm a <strong>software engineering undergraduate</strong> interested in the logic behind software, from the data structures that organize information to the algorithms that make decisions.</p>
+          <p>Through my academic work, I'm learning to connect programming concepts with practical problem-solving and to think beyond code about how software is planned, developed and evaluated.</p>
+          <div class="education">
+            <p class="eyebrow">Education</p>
+            <h3>BS Software Engineering</h3>
+            <p>COMSATS University Islamabad<br>Abbottabad Campus</p>
+          </div>
+        </div>
+        <div class="skillbox" id="skills">
+          <div class="skill-head">Technical toolkit</div>
+          <dl style="margin:0">
+            <div class="skillline"><dt>Languages</dt><dd>C#, Java, Python, C</dd></div>
+            <div class="skillline"><dt>UI frameworks</dt><dd>WPF, Flutter</dd></div>
+            <div class="skillline"><dt>Foundations</dt><dd>Data structures, algorithms, problem-solving</dd></div>
+            <div class="skillline"><dt>Data science</dt><dd>Regression, model evaluation, grouped cross-validation</dd></div>
+            <div class="skillline"><dt>Data tools</dt><dd>pandas, NumPy, scikit-learn</dd></div>
+            <div class="skillline"><dt>AI coursework</dt><dd>Minimax, constraint satisfaction, backtracking</dd></div>
+            <div class="skillline"><dt>Tools</dt><dd>Git, GitHub, Jupyter Notebook</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="learn">
+        <article><h3>Data science</h3><p>Exploring data preparation, analysis, regression and core statistical and machine learning concepts through coursework.</p></article>
+        <article><h3>Software project management</h3><p>Developing an understanding of planning, scheduling, milestones and project trade-offs in academic work.</p></article>
+      </div>
+    </section>
+    <section class="contact" aria-labelledby="contact-title" id="contact">
+      <div class="contact-panel">
+        <div><p class="kicker">Connect</p><h2 id="contact-title">Let's talk software.</h2><p>I'm always interested in learning more about software development, collaborating on ideas and improving my technical skills.</p></div>
+        <a class="btn primary" href="https://github.com/mehars92"><svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.6-2.8 5.62-5.48 5.92.43.38.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.3 0 .32.22.7.83.58A12 12 0 0 0 12 0z"/></svg> @mehars92</a>
+      </div>
+    </section>
+    <footer class="footer"><span>Mehar Ali Shah · Software Engineering</span><a href="#home">Back to top</a></footer>
+  </main>
+</body>
+</html>
