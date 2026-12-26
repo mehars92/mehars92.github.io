@@ -23,14 +23,15 @@
       --radius:18px;
     }
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
+    html{scroll-behavior:smooth;scroll-padding-top:104px}
     body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.65}
     a{color:inherit;text-decoration:none}
     button,a{ -webkit-tap-highlight-color:transparent}
     a:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:3px}
-    .skip{position:absolute;top:-80px;left:20px;z-index:10;background:var(--accent);color:#121b23;padding:12px 18px;font-weight:700}
+    .skip{position:fixed;top:-80px;left:20px;z-index:200;background:var(--accent);color:#121b23;padding:12px 18px;font-weight:700}
     .skip:focus{top:12px}
     .shell{width:min(1160px,calc(100% - 64px));margin:0 auto}
+    .site-header{position:sticky;top:0;z-index:100;background:var(--bg);box-shadow:0 4px 18px #0002}
     .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
     .identity{display:flex;align-items:center;gap:12px;font-size:.95rem;font-weight:700;letter-spacing:-.015em}
     .monogram{display:grid;place-items:center;border:1.5px solid var(--accent);color:var(--accent);border-radius:10px;width:40px;height:40px;font:700 1rem var(--monofont)}
@@ -202,6 +203,7 @@
       .skillline{grid-template-columns:1fr;gap:6px}
     }
     @media(max-width:650px){
+      html{scroll-padding-top:128px}
       .shell{width:calc(100% - 36px)}
       .nav{gap:12px;align-items:flex-start;flex-wrap:wrap;padding:20px 0 14px}
       .navlinks{width:100%;justify-content:space-between;gap:12px;font-size:.86rem;order:2}
@@ -272,8 +274,8 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="shell">
-    <nav class="nav" aria-label="Main navigation">
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Main navigation">
       <a href="#home" class="identity"><span class="monogram" aria-hidden="true">MS</span><span>Mehar Ali Shah</span></a>
       <div class="navlinks">
         <a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a>
